@@ -1,0 +1,374 @@
+<!doctype html>
+<html class="no-js" lang="en-GB">
+<head>
+<!--
+  ===========================================================================
+  AURÉLIA — collections.html
+  IMAGE SLOTS USED ON THIS PAGE (see full manifest at top of styles.css)
+  ---------------------------------------------------------------------------
+  CLASS            PAGE(S)        SLOT                        RATIO / MIN SIZE
+  .img-page-shop   collections    Page hero band              21:9  2400x1000
+  .img-p1 … .img-p9 collections   Product cards 1–9           3:4   1200x1600
+  ---------------------------------------------------------------------------
+  To swap in real photography, edit ONLY the url('...') in styles.css.
+  ===========================================================================
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Collection — Aurélia</title>
+<meta name="description" content="Nine hand-finished pieces in recycled gold and traceable stones. Rings, necklaces, earrings and bracelets made in our East London atelier, from £320.">
+<link rel="canonical" href="https://aurelia-london.com/collections.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aurélia">
+<meta property="og:title" content="The Collection — Aurélia">
+<meta property="og:description" content="Nine hand-finished pieces in recycled gold and traceable stones. Rings, necklaces, earrings and bracelets made in our East London atelier, from £320.">
+<meta property="og:url" content="https://aurelia-london.com/collections.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="site-top" id="siteTop">
+  <div class="topbar">
+    Complimentary insured delivery worldwide &middot; <a href="contact.html">Book a private appointment</a>
+  </div>
+  <header class="site-header">
+    <nav class="container nav__inner" aria-label="Primary">
+      <div class="nav__left">
+        <ul class="nav__links">
+          <li><a href="collections.html" aria-current="page">Collections</a></li>
+          <li><a href="about.html">The House</a></li>
+          <li><a href="contact.html#bespoke">Bespoke</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="nav__toggle" id="menuOpen" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="bars" aria-hidden="true"><span></span><span></span></span> Menu
+        </button>
+      </div>
+      <a class="wordmark" href="index.html">Aurélia<small>London</small></a>
+      <div class="nav__utils">
+        <a href="collections.html" aria-label="Search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="util-text">Search</span></a>
+        <a href="contact.html" aria-label="Account"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="util-text">Account</span></a>
+        <a href="collections.html" aria-label="Bag (0) items"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="util-text">Bag (0)</span></a>
+      </div>
+    </nav>
+  </header>
+</div>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu__top">
+    <span class="wordmark">Aurélia</span>
+    <button class="mobile-menu__close" id="menuClose">Close</button>
+  </div>
+  <nav class="mobile-menu__links" aria-label="Mobile">
+    <a href="collections.html">Collections</a>
+    <a href="about.html">The House</a>
+    <a href="contact.html#bespoke">Bespoke</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="mobile-menu__meta">
+    <span>@aurelia.london</span>
+    <a href="mailto:atelier@aurelia-london.com">atelier@aurelia-london.com</a>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <!-- PAGE HERO ------------------------------------------------------------ -->
+  <section class="page-hero">
+    <div class="img img-page-shop" role="img" aria-label="A jeweller's bench laid with gold rings, files and loupes in the Aurélia atelier"></div>
+    <div class="container">
+      <span class="eyebrow">Rings · Necklaces · Earrings · Bracelets</span>
+      <h1>The Collection</h1>
+      <p class="lead">Nine pieces, each one finished by hand at our bench in East London. Recycled gold, traceable stones, and a lifetime guarantee with every order.</p>
+      <p class="breadcrumb"><a href="index.html">Home</a> / Collections</p>
+    </div>
+  </section>
+
+  <!-- FILTER BAR ----------------------------------------------------------- -->
+  <!-- Filtering is client-side only: the buttons below show and hide cards
+       already in the page. Swap for server-side or catalogue-driven filtering
+       when the client's stock system is connected. -->
+  <div class="container">
+    <div class="filterbar" role="group" aria-label="Filter by category">
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">All Pieces</button>
+      <button type="button" class="filter" data-filter="rings" aria-pressed="false">Rings</button>
+      <button type="button" class="filter" data-filter="necklaces" aria-pressed="false">Necklaces</button>
+      <button type="button" class="filter" data-filter="earrings" aria-pressed="false">Earrings</button>
+      <button type="button" class="filter" data-filter="bracelets" aria-pressed="false">Bracelets</button>
+      <a class="filter" href="contact.html#bespoke">Bespoke</a>
+    </div>
+  </div>
+
+  <!-- PRODUCT GRID --------------------------------------------------------- -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-products">
+
+        <a class="pcard img-zoom reveal" href="contact.html" data-category="rings">
+          <div class="img-frame">
+            <span class="badge badge--gold">Bestseller</span>
+            <div class="img img-p1" role="img" aria-label="Aurora Solitaire ring, a single traceable diamond set in recycled gold"></div>
+          </div>
+          <div class="pcard__body">
+            <h2 class="pcard__name">Aurora Solitaire</h2>
+            <p class="pcard__detail">18ct recycled gold · 0.5ct traceable diamond</p>
+            <span class="price">£2,450</span>
+          </div>
+        </a>
+
+        <a class="pcard img-zoom reveal" href="contact.html" data-delay="1" data-category="necklaces">
+          <div class="img-frame">
+            <div class="img img-p2" role="img" aria-label="Lune Pendant, a freshwater pearl drop on a fine gold chain"></div>
+          </div>
+          <div class="pcard__body">
+            <h2 class="pcard__name">Lune Pendant</h2>
+            <p class="pcard__detail">18ct gold · freshwater pearl · 45cm chain</p>
+            <span class="price">£680</span>
+          </div>
+        </a>
+
+        <a class="pcard img-zoom reveal" href="contact.html" data-delay="2" data-category="earrings">
+          <div class="img-frame">
+            <span class="badge">New</span>
+            <div class="img img-p3" role="img" aria-label="Sillage Hoops, hand-forged gold hoop earrings with a tapered profile"></div>
+          </div>
+          <div class="pcard__body">
+            <h2 class="pcard__name">Sillage Hoops</h2>
+            <p class="pcard__detail">Hand-forged 18ct gold · 18mm</p>
+            <span class="price">£540</span>
+          </div>
+        </a>
+
+        <a class="pcard img-zoom reveal" href="contact.html" data-category="rings">
+          <div class="img-frame">
+            <div class="img img-p4" role="img" aria-label="Verre Signet ring in solid gold with a flat engraving face"></div>
+          </div>
+          <div class="pcard__body">
+            <h2 class="pcard__name">Verre Signet</h2>
+            <p class="pcard__detail">Solid 9ct gold · hand-engraved to order</p>
+            <span class="price">£890</span>
+          </div>
+        </a>
+
+        <a class="pcard img-zoom reveal" href="contact.html" data-delay="1" data-category="rings">
+          <div class="img-frame">
+            <div class="img img-p5" role="img" aria-label="Clair Eternity Band set all the way round with brilliant-cut diamonds"></div>
+          </div>
+          <div class="pcard__body">
+            <h2 class="pcard__name">Clair Eternity Band</h2>
+            <p class="pcard__detail">18ct gold · 1.1ct brilliant-cut diamonds</p>
+            <span class="price">£2,950</span>
+          </div>
+        </a>
+
+        <a class="pcard img-zoom reveal" href="contact.html" data-delay="2" data-category="bracelets">
+          <div class="img-frame">
+            <div class="img img-p6" role="img" aria-label="Marée Cuff, an open bangle in hand-hammered sterling silver"></div>
+          </div>
+          <div class="pcard__body">
+            <h2 class="pcard__name">Marée Cuff</h2>
+            <p class="pcard__detail">Hand-hammered sterling silver</p>
+            <span class="price">£320</span>
+          </div>
+        </a>
+
+        <a class="pcard img-zoom reveal" href="contact.html" data-category="earrings">
+          <div class="img-frame">
+            <span class="badge badge--gold">Bestseller</span>
+            <div class="img img-p7" role="img" aria-label="Étoile Studs, a pair of small diamond stud earrings in gold settings"></div>
+          </div>
+          <div class="pcard__body">
+            <h2 class="pcard__name">Étoile Studs</h2>
+            <p class="pcard__detail">18ct gold · 0.2ct diamond pair</p>
+            <span class="price">£760</span>
+          </div>
+        </a>
+
+        <a class="pcard img-zoom reveal" href="contact.html" data-delay="1" data-category="bracelets">
+          <div class="img-frame">
+            <div class="img img-p8" role="img" aria-label="Onde Chain Bracelet, handmade curb links in polished gold"></div>
+          </div>
+          <div class="pcard__body">
+            <h2 class="pcard__name">Onde Chain Bracelet</h2>
+            <p class="pcard__detail">18ct gold · handmade curb links</p>
+            <span class="price">£1,180</span>
+          </div>
+        </a>
+
+        <a class="pcard img-zoom reveal" href="contact.html" data-delay="2" data-category="earrings">
+          <div class="img-frame">
+            <span class="badge">New</span>
+            <div class="img img-p9" role="img" aria-label="Racine Drop Earrings with green tourmaline stones suspended from gold hooks"></div>
+          </div>
+          <div class="pcard__body">
+            <h2 class="pcard__name">Racine Drop Earrings</h2>
+            <p class="pcard__detail">18ct gold · green tourmaline</p>
+            <span class="price">£1,450</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING BESPOKE CTA -------------------------------------------------- -->
+  <section class="section band-dark cta-band">
+    <div class="container">
+      <span class="eyebrow">Bespoke commissions</span>
+      <h2>If nothing here is quite it</h2>
+      <p class="lead">Then we begin with a drawing. Tell us about the stone, the hand it is for, and the occasion, and Elodie will design a piece that exists once.</p>
+      <a class="btn btn--gold" href="contact.html#bespoke">Start a commission</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <span class="wordmark">Aurélia<small>London</small></span>
+        <p>Fine jewellery hand-finished in East London since 2014. Recycled gold, traceable stones, and a lifetime of care with every piece.</p>
+      </div>
+      <div class="footer">
+        <h3>Shop</h3>
+        <ul class="footer__links">
+          <li><a href="collections.html">Rings</a></li>
+          <li><a href="collections.html">Necklaces</a></li>
+          <li><a href="collections.html">Earrings</a></li>
+          <li><a href="collections.html">Bracelets</a></li>
+          <li><a href="collections.html">Gift cards</a></li>
+        </ul>
+      </div>
+      <div class="footer">
+        <h3>The House</h3>
+        <ul class="footer__links">
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="about.html">Materials &amp; sourcing</a></li>
+          <li><a href="contact.html#bespoke">Bespoke commissions</a></li>
+          <li><a href="index.html#journal">Journal</a></li>
+          <li><a href="contact.html">Visit the atelier</a></li>
+        </ul>
+      </div>
+      <div class="footer">
+        <h3>Care</h3>
+        <ul class="footer__links">
+          <li><a href="contact.html#faq">Delivery &amp; returns</a></li>
+          <li><a href="contact.html#faq">Ring sizing</a></li>
+          <li><a href="contact.html#faq">Lifetime guarantee</a></li>
+          <li><a href="contact.html#faq">Jewellery care</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Aurélia London. All rights reserved.</span>
+      <div class="footer__social">
+        <a href="https://instagram.com/aurelia.london" rel="noopener">Instagram</a>
+        <a href="https://pinterest.com" rel="noopener">Pinterest</a>
+        <a href="https://tiktok.com/@aurelialondon" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* Content revealed on scroll is hidden by default in CSS; strip .no-js first
+     so that if this script fails, .no-js survives and everything stays visible. */
+  document.documentElement.classList.remove('no-js');
+
+  /* Sticky header: solid once the announcement bar has scrolled away. */
+  var siteTop = document.getElementById('siteTop');
+  var onScroll = function () {
+    if (window.scrollY > 90) { siteTop.classList.add('is-stuck'); }
+    else { siteTop.classList.remove('is-stuck'); }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* Mobile drawer. While open, the rest of the page is made inert so keyboard
+     and screen-reader users cannot tab into content hidden behind the overlay. */
+  var menu = document.getElementById('mobileMenu');
+  var openBtn = document.getElementById('menuOpen');
+  var closeBtn = document.getElementById('menuClose');
+  var behind = [siteTop, document.getElementById('main'), document.querySelector('.site-footer')];
+  var setMenu = function (open) {
+    menu.classList.toggle('is-open', open);
+    menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('menu-open', open);
+    behind.forEach(function (el) { if (el) { el.inert = open; } });
+    if (open) { closeBtn.focus(); } else { openBtn.focus(); }
+  };
+  openBtn.addEventListener('click', function () { setMenu(true); });
+  closeBtn.addEventListener('click', function () { setMenu(false); });
+  menu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { setMenu(false); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); }
+  });
+
+  /* Scroll reveal */
+  var items = document.querySelectorAll('.reveal');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add('is-visible'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  /* Category filter (collections.html only — no-op elsewhere). */
+  var filters = document.querySelectorAll('.filter');
+  if (filters.length) {
+    var cards = document.querySelectorAll('.pcard');
+    Array.prototype.forEach.call(filters, function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-filter');
+        Array.prototype.forEach.call(filters, function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        Array.prototype.forEach.call(cards, function (card) {
+          var match = cat === 'all' || card.getAttribute('data-category') === cat;
+          card.hidden = !match;
+        });
+      });
+    });
+  }
+
+  /* Forms are client-side only.
+     TO GO LIVE: point the <form> action at Formspree (https://formspree.io/f/XXXX)
+     or add `data-netlify="true"` and delete the preventDefault below. */
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-thanks]'), function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = document.createElement('div');
+      msg.className = 'form-thanks';
+      msg.setAttribute('role', 'status');
+      msg.setAttribute('tabindex', '-1');
+      msg.innerHTML = form.getAttribute('data-thanks');
+      form.parentNode.replaceChild(msg, form);
+      msg.focus();
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1441 @@
+<!doctype html>
+<html class="no-js" lang="en-GB">
+<head>
+<!--
+  ============================================================================
+  AURÉLIA — index.html (HOME)
+  Image slots used on this page (all CSS background-images in styles.css —
+  edit only the url() in the matching class to swap in real photography):
+
+  CLASS            SLOT                          RATIO / MIN SIZE
+  .img-hero        Home hero, full-bleed         16:9  2400x1350
+  .img-col-1       Collection card 1 — Rings     3:4   1200x1600
+  .img-col-2       Collection card 2 — Necklaces 3:4   1200x1600
+  .img-col-3       Collection card 3 — Earrings  3:4   1200x1600
+  .img-story       Brand story split             4:5   1200x1500
+  .img-bespoke     Bespoke feature split         4:5   1200x1500
+  .img-journal-1   Journal card 1                4:3   1000x750
+  .img-journal-2   Journal card 2                4:3   1000x750
+  .img-journal-3   Journal card 3                4:3   1000x750
+  ============================================================================
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurélia — Jewellery made to be inherited</title>
+<meta name="description" content="Aurélia is a fine jewellery house handmade in London since 2014. Recycled gold, traceable stones and a lifetime guarantee with every piece.">
+<link rel="canonical" href="https://aurelia-london.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aurélia">
+<meta property="og:title" content="Aurélia — Jewellery made to be inherited">
+<meta property="og:description" content="Fine jewellery hand-finished in our East London atelier since 2014. Recycled gold, traceable stones, lifetime care.">
+<meta property="og:url" content="https://aurelia-london.com/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   AURÉLIA — SHARED DESIGN SYSTEM
+   Preset A: "Luxury Minimalist"
+   Used by: index.html (inlined), collections.html, about.html, contact.html
+   ==========================================================================
+
+   ---------------------------------------------------------------------------
+   IMAGE SLOT MANIFEST — every photo on the site is a CSS background-image
+   below. To swap in the client's real photography, find the class name and
+   replace ONLY the url('...') portion. The gradient underneath is a fallback
+   tonal panel that shows if the photo fails to load — keep it.
+   ---------------------------------------------------------------------------
+   CLASS            PAGE(S)        SLOT                        RATIO / MIN SIZE
+   .img-hero        index          Home hero, full-bleed       16:9  2400x1350
+   .img-col-1       index          Collection card 1 — Rings   3:4   1200x1600
+   .img-col-2       index          Collection card 2 — Necklaces 3:4 1200x1600
+   .img-col-3       index          Collection card 3 — Earrings  3:4 1200x1600
+   .img-story       index          Brand story split           4:5   1200x1500
+   .img-bespoke     index          Bespoke feature split       4:5   1200x1500
+   .img-journal-1   index          Journal card 1              4:3   1000x750
+   .img-journal-2   index          Journal card 2              4:3   1000x750
+   .img-journal-3   index          Journal card 3              4:3   1000x750
+   .img-page-shop   collections    Page hero band              21:9  2400x1000
+   .img-page-house  about          Page hero band              21:9  2400x1000
+   .img-page-contact contact       Page hero band              21:9  2400x1000
+   .img-p1 … .img-p9 collections   Product cards 1–9           3:4   1200x1600
+   .img-founder     about          Founder portrait split      4:5   1200x1500
+   .img-values      about          Values / materials split    4:5   1200x1500
+   .img-studio      contact        Studio interior (info col)  4:3   1000x750
+   ---------------------------------------------------------------------------
+*/
+
+/* --------------------------------------------------------------------------
+   1. TOKENS — re-theme the whole site by editing these values
+   -------------------------------------------------------------------------- */
+:root{
+  /* Palette */
+  --ivory:#FBF9F5;
+  --cream:#F1EADE;
+  --ink:#1C1A16;
+  --ink-soft:#5A544B;
+  --gold:#A9884F;        /* backgrounds + hairlines only — 3.16:1 on ivory */
+  --gold-text:#7A6134;   /* text-safe gold — 5.57:1 on ivory, 4.90:1 on cream (WCAG AA) */
+  --gold-light:#C6A667;  /* text on dark only — 7.49:1 on ink */
+  --hairline:#E4DCCC;
+  --white:#FFFFFF;
+
+  /* Semantic */
+  --bg:var(--ivory);
+  --bg-alt:var(--cream);
+  --bg-dark:var(--ink);
+  --text:var(--ink);
+  --text-muted:var(--ink-soft);
+  --accent:var(--gold);            /* decorative gold: rules, borders, button fills */
+  --accent-text:var(--gold-text);  /* gold used as TEXT on a light background */
+  --accent-soft:var(--gold-light); /* gold used as text on a dark background */
+  --rule:var(--hairline);
+
+  /* Type */
+  --font-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-body:"Jost","Helvetica Neue",Arial,sans-serif;
+  --track-label:.24em;
+  --track-wordmark:.34em;
+
+  /* Fluid type scale */
+  --fs-display:clamp(2.75rem,7vw,5.25rem);
+  --fs-h1:clamp(2.25rem,5vw,3.75rem);
+  --fs-h2:clamp(1.85rem,3.6vw,2.9rem);
+  --fs-h3:clamp(1.25rem,2vw,1.6rem);
+  --fs-body:clamp(.95rem,1.05vw,1.0625rem);
+  --fs-label:.6875rem;
+
+  /* Space */
+  --gutter:clamp(1.25rem,5vw,4.5rem);
+  --section-y:clamp(4.5rem,10vw,9rem);
+  --maxw:1360px;
+  --maxw-narrow:760px;
+
+  /* Shape & motion — Preset A keeps corners square */
+  --radius:0px;
+  --radius-pill:999px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --dur:.6s;
+  --nav-h:78px;
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET & BASE
+   -------------------------------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:var(--fs-body);
+  font-weight:300;
+  line-height:1.75;
+  letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+h1,h2,h3,h4{
+  font-family:var(--font-display);
+  font-weight:300;
+  line-height:1.12;
+  letter-spacing:.005em;
+  margin:0;
+  color:var(--text);
+}
+p{margin:0 0 1.15em;}
+p:last-child{margin-bottom:0;}
+a{color:inherit;text-decoration:none;}
+ul{margin:0;padding:0;list-style:none;}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+::selection{background:var(--gold-light);color:var(--ink);}
+
+.container{
+  width:100%;
+  max-width:var(--maxw);
+  margin-inline:auto;
+  padding-inline:var(--gutter);
+}
+.narrow{max-width:var(--maxw-narrow);margin-inline:auto;}
+.section{padding-block:var(--section-y);}
+.section--tight{padding-block:clamp(3rem,6vw,5rem);}
+.section--alt{background:var(--bg-alt);}
+.center{text-align:center;}
+
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:200;
+  background:var(--ink);color:var(--ivory);
+  padding:.85rem 1.5rem;font-size:var(--fs-label);
+  letter-spacing:var(--track-label);text-transform:uppercase;
+}
+.skip-link:focus{left:0;}
+
+/* --------------------------------------------------------------------------
+   3. TYPE HELPERS
+   -------------------------------------------------------------------------- */
+.eyebrow{
+  display:block;
+  font-size:var(--fs-label);
+  font-weight:400;
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  color:var(--accent-text);
+  margin:0 0 1.25rem;
+}
+.eyebrow--muted{color:var(--text-muted);}
+.rule{
+  width:52px;height:1px;background:var(--accent);
+  border:0;margin:1.5rem 0;
+}
+.rule--center{margin-inline:auto;}
+.lead{
+  font-size:clamp(1rem,1.4vw,1.15rem);
+  color:var(--text-muted);
+  max-width:56ch;
+}
+.lead--center{margin-inline:auto;}
+.muted{color:var(--text-muted);}
+.price{
+  font-family:var(--font-display);
+  font-size:1.1rem;
+  color:var(--text);
+  letter-spacing:.02em;
+}
+
+.sec-head{margin-bottom:clamp(2.5rem,5vw,4rem);}
+.sec-head--center{text-align:center;}
+.sec-title{font-size:var(--fs-h2);}
+.sec-head--center .lead{margin-inline:auto;}
+
+/* --------------------------------------------------------------------------
+   4. BUTTONS & LINKS
+   -------------------------------------------------------------------------- */
+.btn{
+  display:inline-block;
+  font-size:var(--fs-label);
+  font-weight:400;
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  padding:1.05rem 2.4rem;
+  border:1px solid currentColor;
+  border-radius:var(--radius);
+  transition:background-color .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease);
+}
+.btn--primary{background:var(--ink);color:var(--ivory);border-color:var(--ink);}
+.btn--primary:hover{background:var(--accent);border-color:var(--accent);color:var(--ink);}
+.btn--ghost{background:transparent;color:var(--text);border-color:var(--text);}
+.btn--ghost:hover{background:var(--ink);color:var(--ivory);}
+.btn--light{background:transparent;color:var(--ivory);border-color:rgba(251,249,245,.5);}
+.btn--light:hover{background:var(--ivory);color:var(--ink);border-color:var(--ivory);}
+.btn--gold{background:var(--accent);color:var(--ink);border-color:var(--accent);}
+.btn--gold:hover{background:transparent;color:var(--ivory);border-color:var(--ivory);}
+
+.link-under{
+  display:inline-block;
+  font-size:var(--fs-label);
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  padding-bottom:.35rem;
+  border-bottom:1px solid var(--accent);
+  transition:border-color .4s var(--ease),color .4s var(--ease);
+}
+.link-under:hover{color:var(--accent-text);border-color:var(--text);}
+
+/* --------------------------------------------------------------------------
+   5. HEADER / NAV
+   -------------------------------------------------------------------------- */
+/* .site-top wraps the announcement bar + nav. It sits transparently over the
+   hero photo, then becomes a solid fixed bar once the user scrolls past it. */
+.site-top{
+  position:absolute;
+  top:0;left:0;right:0;
+  z-index:50;
+  color:var(--ivory);
+  border-bottom:1px solid transparent;
+  transition:background-color .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease);
+}
+.site-top.is-stuck{
+  position:fixed;
+  background:var(--ivory);
+  color:var(--text);
+  border-bottom-color:var(--rule);
+  animation:slide-down .45s var(--ease) both;
+}
+.site-top.is-stuck .topbar{display:none;}
+@keyframes slide-down{from{transform:translateY(-100%);}to{transform:translateY(0);}}
+
+.topbar{
+  background:var(--ink);
+  color:var(--ivory);
+  text-align:center;
+  font-size:var(--fs-label);
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  padding:.7rem 1rem;
+}
+.topbar a{border-bottom:1px solid rgba(251,249,245,.45);}
+
+.site-header{background:transparent;}
+.nav__inner{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:1rem;
+  min-height:var(--nav-h);
+}
+.nav__left{display:flex;align-items:center;}
+.nav__links{
+  display:flex;
+  align-items:center;
+  gap:clamp(1.1rem,2.2vw,2.1rem);
+  font-size:var(--fs-label);
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+}
+.nav__links a{
+  position:relative;
+  padding-block:.4rem;
+}
+.nav__links a::after{
+  content:"";
+  position:absolute;left:0;bottom:0;
+  width:100%;height:1px;
+  background:currentColor;
+  transform:scaleX(0);
+  transform-origin:right;
+  transition:transform .45s var(--ease);
+}
+.nav__links a:hover::after,
+.nav__links a[aria-current="page"]::after{transform:scaleX(1);transform-origin:left;}
+
+.wordmark{
+  font-family:var(--font-display);
+  font-size:clamp(1.35rem,2.4vw,1.75rem);
+  letter-spacing:var(--track-wordmark);
+  text-transform:uppercase;
+  text-align:center;
+  white-space:nowrap;
+  line-height:1;
+}
+.wordmark small{
+  display:block;
+  font-family:var(--font-body);
+  font-size:.5rem;
+  letter-spacing:var(--track-label);
+  margin-top:.45rem;
+  opacity:.7;
+}
+
+.nav__utils{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:clamp(.9rem,1.8vw,1.6rem);
+  font-size:var(--fs-label);
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+}
+.nav__utils .icon{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.25;}
+.nav__utils a,.nav__utils button{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem;}
+.util-text{display:none;}
+
+.nav__toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:.6rem;
+  font-size:var(--fs-label);
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  padding:.4rem 0;
+}
+.nav__toggle .bars{display:inline-block;width:18px;}
+.nav__toggle .bars span{
+  display:block;height:1px;background:currentColor;margin:4px 0;
+}
+
+/* Mobile drawer */
+.mobile-menu{
+  position:fixed;
+  inset:0;
+  z-index:70;
+  background:var(--ivory);
+  color:var(--text);
+  padding:calc(var(--nav-h) / 2) var(--gutter) 3rem;
+  display:flex;
+  flex-direction:column;
+  transform:translateY(-100%);
+  visibility:hidden;
+  transition:transform .5s var(--ease),visibility .5s;
+}
+.mobile-menu.is-open{transform:translateY(0);visibility:visible;}
+.mobile-menu__top{display:flex;justify-content:space-between;align-items:center;min-height:var(--nav-h);}
+.mobile-menu__close{
+  font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;
+}
+.mobile-menu__links{
+  margin-top:2.5rem;
+  display:flex;flex-direction:column;gap:1.6rem;
+}
+.mobile-menu__links a{
+  font-family:var(--font-display);
+  font-size:2rem;
+  border-bottom:1px solid var(--rule);
+  padding-bottom:.9rem;
+}
+.mobile-menu__meta{
+  margin-top:auto;
+  padding-top:2.5rem;
+  font-size:var(--fs-label);
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  color:var(--text-muted);
+  display:flex;flex-wrap:wrap;gap:1.25rem;
+}
+body.menu-open{overflow:hidden;}
+
+/* --------------------------------------------------------------------------
+   6. IMAGE PANELS (shared behaviour for every background-image slot)
+   -------------------------------------------------------------------------- */
+.img{
+  background-color:#c9b48b;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border-radius:var(--radius);
+}
+.img-frame{overflow:hidden;border-radius:var(--radius);}
+.img-frame .img{
+  width:100%;height:100%;
+  transition:transform 1.4s var(--ease);
+}
+.img-zoom:hover .img,
+.img-zoom:focus-visible .img{transform:scale(1.06);}
+
+/* --- Slot definitions: swap the url() only ------------------------------- */
+.img-hero{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=2400&q=80');}
+.img-col-1{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80');}
+.img-col-2{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=80');}
+.img-col-3{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=80');}
+.img-story{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=80');}
+.img-bespoke{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1584302179602-e4c3d3fd629d?auto=format&fit=crop&w=1200&q=80');}
+.img-journal-1{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1000&q=80');}
+.img-journal-2{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=1000&q=80');}
+.img-journal-3{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=1000&q=80');}
+
+.img-page-shop{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=2400&q=80');}
+.img-page-house{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=2400&q=80');}
+.img-page-contact{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2400&q=80');}
+
+.img-p1{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80');}
+.img-p2{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=80');}
+.img-p3{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=80');}
+.img-p4{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=80');}
+.img-p5{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1620656798579-1984d9e87df7?auto=format&fit=crop&w=1200&q=80');}
+.img-p6{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?auto=format&fit=crop&w=1200&q=80');}
+.img-p7{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=1200&q=80');}
+.img-p8{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=80');}
+.img-p9{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1200&q=80');}
+
+.img-founder{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1581591524425-c7e0978865fc?auto=format&fit=crop&w=1200&q=80');}
+.img-values{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1600003014755-ba31aa59c4b6?auto=format&fit=crop&w=1200&q=80');}
+.img-studio{background-image:linear-gradient(135deg,#c9b48b,#7d6a49),url('https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=1000&q=80');}
+
+/* --------------------------------------------------------------------------
+   7. HERO (home)
+   -------------------------------------------------------------------------- */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  align-items:flex-end;
+  color:var(--ivory);
+  isolation:isolate;
+}
+.hero .img{position:absolute;inset:0;z-index:-2;}
+.hero::after{
+  content:"";
+  position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(28,26,22,.55) 0%,rgba(28,26,22,.18) 38%,rgba(28,26,22,.72) 100%);
+}
+.hero__inner{
+  padding-block:clamp(4rem,10vh,8rem);
+  max-width:720px;
+}
+.hero .eyebrow{color:var(--accent-soft);}
+.hero__title{
+  font-size:var(--fs-display);
+  margin-bottom:1.25rem;
+}
+.hero__sub{
+  font-size:clamp(1rem,1.5vw,1.2rem);
+  color:rgba(251,249,245,.85);
+  max-width:44ch;
+  margin-bottom:2.5rem;
+}
+.hero__scroll{
+  position:absolute;
+  right:var(--gutter);
+  bottom:clamp(2rem,5vh,3.5rem);
+  font-size:var(--fs-label);
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  writing-mode:vertical-rl;
+  color:rgba(251,249,245,.75);
+}
+
+/* Inner-page hero band */
+.page-hero{
+  position:relative;
+  padding-top:calc(var(--nav-h) + 2.5rem + clamp(4.5rem,10vw,7.5rem));
+  padding-bottom:clamp(4rem,9vw,7rem);
+  color:var(--ivory);
+  text-align:center;
+  isolation:isolate;
+}
+.page-hero .img{position:absolute;inset:0;z-index:-2;}
+.page-hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(28,26,22,.72),rgba(28,26,22,.55));
+}
+.page-hero h1{font-size:var(--fs-h1);}
+.page-hero .eyebrow{color:var(--accent-soft);}
+.page-hero .lead{color:rgba(251,249,245,.85);margin-inline:auto;margin-top:1.5rem;}
+.breadcrumb{
+  font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;
+  color:rgba(251,249,245,.7);margin-top:2rem;
+}
+.breadcrumb a{border-bottom:1px solid rgba(251,249,245,.4);}
+
+/* --------------------------------------------------------------------------
+   8. COLLECTION CARDS
+   -------------------------------------------------------------------------- */
+.grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(1.25rem,2.5vw,2.25rem);
+}
+.grid-2{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:clamp(1.25rem,2.5vw,2.25rem);
+}
+.ccard{display:block;}
+.ccard .img-frame{aspect-ratio:3/4;}
+.ccard__body{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:1rem;
+  padding-top:1.35rem;
+  border-top:1px solid var(--rule);
+  margin-top:1.35rem;
+}
+.ccard__name{font-family:var(--font-display);font-size:var(--fs-h3);}
+.ccard__from{
+  font-size:var(--fs-label);letter-spacing:var(--track-label);
+  text-transform:uppercase;color:var(--text-muted);white-space:nowrap;
+}
+.ccard__cta{
+  margin-top:.9rem;
+  display:inline-block;
+  font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;
+  color:var(--accent-text);
+}
+.ccard:hover .ccard__cta{text-decoration:underline;text-underline-offset:5px;}
+
+/* --------------------------------------------------------------------------
+   9. SPLIT (image + text)
+   -------------------------------------------------------------------------- */
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:clamp(2rem,6vw,6rem);
+}
+.split .img-frame{aspect-ratio:4/5;}
+.split--rev .split__media{order:2;}
+.split__body h2{font-size:var(--fs-h2);margin-bottom:1.5rem;}
+.signature{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:1.6rem;
+  margin-top:2rem;
+  color:var(--text);
+}
+.signature small{
+  display:block;
+  font-family:var(--font-body);
+  font-style:normal;
+  font-size:var(--fs-label);
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  color:var(--text-muted);
+  margin-top:.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. DARK BANDS — pillars, stats, newsletter
+   -------------------------------------------------------------------------- */
+.band-dark{
+  background:var(--bg-dark);
+  color:var(--ivory);
+}
+.band-dark h2,.band-dark h3{color:var(--ivory);}
+.band-dark .lead,.band-dark .muted{color:rgba(251,249,245,.72);}
+.band-dark .eyebrow{color:var(--accent-soft);}
+.band-dark .rule{background:var(--accent-soft);}
+
+.pillars{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(2rem,5vw,4rem);
+}
+.pillar__num{
+  font-family:var(--font-display);
+  font-size:2.25rem;
+  color:var(--accent-soft);
+  display:block;
+  padding-bottom:1.25rem;
+  margin-bottom:1.25rem;
+  border-bottom:1px solid rgba(198,166,103,.35);
+}
+.pillar h3{font-size:var(--fs-h3);margin-bottom:.85rem;}
+.pillar p{color:rgba(251,249,245,.72);margin:0;}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(2rem,5vw,4rem);
+  text-align:center;
+}
+.stat__num{
+  font-family:var(--font-display);
+  font-size:clamp(2.75rem,6vw,4.25rem);
+  color:var(--accent-soft);
+  line-height:1;
+  display:block;
+}
+.stat__label{
+  display:block;
+  margin-top:1rem;
+  font-size:var(--fs-label);
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  color:rgba(251,249,245,.72);
+}
+
+/* --------------------------------------------------------------------------
+   11. TESTIMONIAL
+   -------------------------------------------------------------------------- */
+.quote{text-align:center;}
+.stars{
+  color:var(--accent-text);
+  letter-spacing:.5em;
+  font-size:.85rem;
+  margin-bottom:2rem;
+}
+.quote blockquote{
+  margin:0;
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:clamp(1.5rem,3.4vw,2.5rem);
+  line-height:1.35;
+}
+.quote figcaption{
+  margin-top:2rem;
+  font-size:var(--fs-label);
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  color:var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   12. JOURNAL
+   -------------------------------------------------------------------------- */
+.jcard .img-frame{aspect-ratio:4/3;}
+.jcard__meta{
+  margin-top:1.35rem;
+  font-size:var(--fs-label);
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  color:var(--accent-text);
+}
+.jcard h3{font-size:var(--fs-h3);margin:.85rem 0 .75rem;}
+.jcard p{color:var(--text-muted);margin-bottom:1rem;}
+
+/* --------------------------------------------------------------------------
+   13. NEWSLETTER + FORMS
+   -------------------------------------------------------------------------- */
+.nl-form{
+  display:flex;
+  gap:.75rem;
+  max-width:520px;
+  margin:2.25rem auto 1rem;
+  flex-wrap:wrap;
+}
+.nl-form input[type="email"]{
+  flex:1 1 240px;
+  min-width:0;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid rgba(251,249,245,.45);
+  color:var(--ivory);
+  padding:.9rem .25rem;
+  font-family:var(--font-body);
+  font-size:.95rem;
+  border-radius:0;
+}
+.nl-form input[type="email"]::placeholder{color:rgba(251,249,245,.5);}
+.nl-form input[type="email"]:focus{outline:none;border-bottom-color:var(--accent-soft);}
+.nl-form input[type="email"]:focus-visible{outline:2px solid var(--accent-soft);outline-offset:4px;}
+.form-note{
+  font-size:.78rem;
+  letter-spacing:.06em;
+  color:rgba(251,249,245,.6);
+}
+.form-thanks{
+  font-family:var(--font-display);
+  font-size:clamp(1.35rem,2.6vw,1.9rem);
+  font-style:italic;
+  padding:1.5rem 0;
+}
+.form-thanks .rule{margin-inline:auto;}
+
+.form{display:grid;gap:1.75rem;}
+.field{display:grid;gap:.6rem;}
+.field label{
+  font-size:var(--fs-label);
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  color:var(--text-muted);
+}
+.field input,.field select,.field textarea{
+  width:100%;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid var(--rule);
+  padding:.85rem .25rem;
+  font-family:var(--font-body);
+  font-size:1rem;
+  font-weight:300;
+  color:var(--text);
+  border-radius:0;
+}
+.field textarea{min-height:150px;resize:vertical;}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-bottom-color:var(--accent);
+}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;
+}
+.field select{appearance:none;cursor:pointer;}
+.field-select{position:relative;}
+.field-select::after{
+  content:"";
+  position:absolute;right:.5rem;bottom:1.35rem;
+  width:7px;height:7px;
+  border-right:1px solid var(--text-muted);
+  border-bottom:1px solid var(--text-muted);
+  transform:rotate(45deg);
+  pointer-events:none;
+}
+
+/* --------------------------------------------------------------------------
+   14. PRODUCT GRID (collections)
+   -------------------------------------------------------------------------- */
+.filterbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+  justify-content:center;
+  padding-block:clamp(2rem,4vw,3rem);
+  border-bottom:1px solid var(--rule);
+}
+.filter{
+  font-size:var(--fs-label);
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  padding:.7rem 1.5rem;
+  border:1px solid var(--rule);
+  border-radius:var(--radius-pill);
+  color:var(--text-muted);
+  transition:color .35s var(--ease),border-color .35s var(--ease),background-color .35s var(--ease);
+}
+.filter:hover{color:var(--text);border-color:var(--text);}
+.filter[aria-pressed="true"],
+.filter[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--ivory);}
+
+.grid-products{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(1.5rem,3vw,3rem) clamp(1.25rem,2.5vw,2.25rem);
+}
+.pcard{position:relative;display:block;}
+/* .pcard sets display:block, which would beat the UA [hidden] rule — restore it
+   so the category filter can actually hide cards. */
+.pcard[hidden]{display:none;}
+.pcard .img-frame{aspect-ratio:3/4;position:relative;}
+.badge{
+  position:absolute;
+  top:1rem;left:1rem;
+  z-index:2;
+  background:var(--ivory);
+  color:var(--ink);
+  font-size:.625rem;
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  padding:.45rem .85rem;
+}
+.badge--gold{background:var(--accent);color:var(--ink);}
+.pcard__body{padding-top:1.25rem;}
+.pcard__name{
+  font-family:var(--font-display);
+  font-size:1.35rem;
+  line-height:1.3;
+}
+.pcard__detail{
+  font-size:.85rem;
+  color:var(--text-muted);
+  margin:.4rem 0 .75rem;
+}
+.pcard:hover .pcard__name{color:var(--accent-text);}
+
+/* --------------------------------------------------------------------------
+   15. TIMELINE (about)
+   -------------------------------------------------------------------------- */
+.timeline{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:clamp(1.5rem,3vw,2.5rem);
+}
+.tstep{
+  padding-top:1.75rem;
+  border-top:1px solid var(--rule);
+}
+.tstep__year{
+  font-family:var(--font-display);
+  font-size:1.75rem;
+  color:var(--accent-text);
+  display:block;
+  margin-bottom:.75rem;
+}
+.tstep h3{font-size:1.1rem;margin-bottom:.6rem;}
+.tstep p{font-size:.92rem;color:var(--text-muted);margin:0;}
+
+/* --------------------------------------------------------------------------
+   16. CONTACT LAYOUT + FAQ
+   -------------------------------------------------------------------------- */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:clamp(2.5rem,6vw,6rem);
+  align-items:start;
+}
+.info-block{margin-bottom:2.5rem;}
+.info-block h3{
+  font-family:var(--font-body);
+  font-size:var(--fs-label);
+  font-weight:400;
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  color:var(--accent-text);
+  margin-bottom:.85rem;
+}
+.info-block p{margin:0;color:var(--text-muted);}
+.info-block a{border-bottom:1px solid var(--rule);}
+.info-block a:hover{border-color:var(--accent);color:var(--accent-text);}
+.info-panel{
+  background:var(--bg-alt);
+  padding:clamp(1.75rem,3.5vw,2.75rem);
+}
+.info-panel .img-frame{aspect-ratio:4/3;margin-bottom:2rem;}
+.info-panel .img{width:100%;height:100%;}
+
+.faq{max-width:840px;margin-inline:auto;}
+.faq__item{
+  border-bottom:1px solid var(--rule);
+}
+.faq__item summary{
+  list-style:none;
+  cursor:pointer;
+  padding:1.6rem 2.5rem 1.6rem 0;
+  position:relative;
+  font-family:var(--font-display);
+  font-size:1.3rem;
+  line-height:1.4;
+}
+.faq__item summary::-webkit-details-marker{display:none;}
+.faq__item summary::after{
+  content:"";
+  position:absolute;right:.4rem;top:2.1rem;
+  width:9px;height:9px;
+  border-right:1px solid var(--accent);
+  border-bottom:1px solid var(--accent);
+  transform:rotate(45deg);
+  transition:transform .35s var(--ease);
+}
+.faq__item[open] summary::after{transform:rotate(-135deg);}
+.faq__item p{
+  padding:0 2.5rem 1.75rem 0;
+  color:var(--text-muted);
+  margin:0;
+}
+
+/* --------------------------------------------------------------------------
+   17. CTA BAND
+   -------------------------------------------------------------------------- */
+.cta-band{text-align:center;}
+.cta-band h2{font-size:var(--fs-h2);margin-bottom:1.25rem;}
+.cta-band .lead{margin:0 auto 2.5rem;}
+
+/* --------------------------------------------------------------------------
+   18. FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer{
+  background:var(--bg-alt);
+  border-top:1px solid var(--rule);
+  padding-top:clamp(3.5rem,7vw,6rem);
+}
+.footer__grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:clamp(2rem,4vw,3.5rem);
+  padding-bottom:clamp(3rem,6vw,5rem);
+}
+.footer__brand .wordmark{text-align:left;}
+.footer__brand p{
+  margin-top:1.5rem;
+  color:var(--text-muted);
+  font-size:.92rem;
+  max-width:34ch;
+}
+.footer h3{
+  font-family:var(--font-body);
+  font-size:var(--fs-label);
+  font-weight:400;
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  margin-bottom:1.35rem;
+}
+.footer__links li{margin-bottom:.85rem;}
+.footer__links a{
+  font-size:.92rem;
+  color:var(--text-muted);
+  border-bottom:1px solid transparent;
+  transition:color .35s var(--ease),border-color .35s var(--ease);
+}
+.footer__links a:hover{color:var(--text);border-bottom-color:var(--accent);}
+.footer__bottom{
+  border-top:1px solid var(--rule);
+  padding-block:1.75rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem;
+  justify-content:space-between;
+  align-items:center;
+  font-size:var(--fs-label);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--text-muted);
+}
+.footer__social{display:flex;gap:1.5rem;}
+.footer__social a:hover{color:var(--accent-text);}
+
+/* --------------------------------------------------------------------------
+   19. SCROLL REVEAL
+   -------------------------------------------------------------------------- */
+.reveal{
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease);
+  will-change:opacity,transform;
+}
+.reveal.is-visible{opacity:1;transform:none;}
+/* Fail-safe: if JS never runs, .no-js is never stripped from <html> and all
+   revealed content stays visible instead of being permanently transparent. */
+.no-js .reveal{opacity:1;transform:none;}
+.reveal[data-delay="1"]{transition-delay:.12s;}
+.reveal[data-delay="2"]{transition-delay:.24s;}
+.reveal[data-delay="3"]{transition-delay:.36s;}
+
+/* --------------------------------------------------------------------------
+   20. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (min-width:1100px){
+  .util-text{display:inline;}
+}
+
+@media (max-width:1024px){
+  .grid-products{grid-template-columns:repeat(2,1fr);}
+  .timeline{grid-template-columns:repeat(2,1fr);}
+  .contact-grid{grid-template-columns:1fr;}
+}
+
+@media (max-width:900px){
+  .nav__links{display:none;}
+  .nav__inner{grid-template-columns:1fr auto 1fr;}
+  .grid-3,.pillars,.stats{grid-template-columns:1fr;}
+  .split{grid-template-columns:1fr;gap:2.5rem;}
+  .split--rev .split__media{order:0;}
+  .split .img-frame{aspect-ratio:4/3;}
+  .footer__grid{grid-template-columns:1fr 1fr;}
+  .footer__brand{grid-column:1 / -1;}
+  .hero__scroll{display:none;}
+}
+
+@media (min-width:901px){
+  .nav__toggle{display:none;}
+}
+
+@media (max-width:560px){
+  :root{--nav-h:64px;}
+  .grid-products,.grid-2{grid-template-columns:1fr;}
+  .footer__grid{grid-template-columns:1fr;}
+  .topbar{font-size:.625rem;letter-spacing:.14em;}
+  .wordmark small{display:none;}
+  .hero{min-height:88svh;}
+  .btn{width:100%;text-align:center;}
+  .hero .btn,.cta-band .btn{width:auto;}
+  .footer__bottom{justify-content:center;text-align:center;}
+}
+
+/* --------------------------------------------------------------------------
+   21. MOTION PREFERENCES & PRINT
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal{opacity:1;transform:none;}
+  .img-zoom:hover .img{transform:none;}
+}
+
+@media print{
+  .site-header,.topbar,.mobile-menu,.hero__scroll,.newsletter{display:none;}
+  body{color:#000;background:#fff;}
+}
+
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="site-top" id="siteTop">
+  <div class="topbar">
+    Complimentary insured delivery worldwide &middot; <a href="contact.html">Book a private appointment</a>
+  </div>
+  <header class="site-header">
+    <nav class="container nav__inner" aria-label="Primary">
+      <div class="nav__left">
+        <ul class="nav__links">
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="about.html">The House</a></li>
+          <li><a href="contact.html#bespoke">Bespoke</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="nav__toggle" id="menuOpen" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="bars" aria-hidden="true"><span></span><span></span></span> Menu
+        </button>
+      </div>
+      <a class="wordmark" href="index.html">Aurélia<small>London</small></a>
+      <div class="nav__utils">
+        <a href="collections.html" aria-label="Search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="util-text">Search</span></a>
+        <a href="contact.html" aria-label="Account"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="util-text">Account</span></a>
+        <a href="collections.html" aria-label="Bag (0) items"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="util-text">Bag (0)</span></a>
+      </div>
+    </nav>
+  </header>
+</div>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu__top">
+    <span class="wordmark">Aurélia</span>
+    <button class="mobile-menu__close" id="menuClose">Close</button>
+  </div>
+  <nav class="mobile-menu__links" aria-label="Mobile">
+    <a href="collections.html">Collections</a>
+    <a href="about.html">The House</a>
+    <a href="contact.html#bespoke">Bespoke</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="mobile-menu__meta">
+    <span>@aurelia.london</span>
+    <a href="mailto:atelier@aurelia-london.com">atelier@aurelia-london.com</a>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="img img-hero" role="img" aria-label="A gold solitaire ring resting on folded linen, lit by low window light"></div>
+    <div class="container hero__inner reveal">
+      <span class="eyebrow">Handmade in London since 2014</span>
+      <h1 class="hero__title">Jewellery made to be inherited</h1>
+      <p class="hero__sub">Pieces cut, set and hand-finished in our East London atelier, made to outlast the hands that first wore them.</p>
+      <a class="btn btn--gold" href="collections.html">View the collections</a>
+    </div>
+    <span class="hero__scroll">Scroll</span>
+  </section>
+
+  <!--
+    Below-the-fold imagery on this page is CSS-driven (background-image on the
+    .img-* slots), so the HTML loading="lazy" attribute does not apply. The
+    browser defers each background request until the element is laid out and
+    close enough to the viewport to paint, which gives the same effect.
+  -->
+
+  <!-- 2. FEATURED COLLECTIONS -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head sec-head--center reveal">
+        <span class="eyebrow">The collections</span>
+        <h2 class="sec-title">Three houses of form</h2>
+        <hr class="rule rule--center" aria-hidden="true">
+        <p class="lead lead--center">Every piece begins at the bench, in recycled gold, with stones we can trace to the seam they came from.</p>
+      </div>
+      <div class="grid-3">
+
+        <a class="ccard img-zoom reveal" data-delay="1" href="collections.html">
+          <div class="img-frame">
+            <div class="img img-col-1" role="img" aria-label="A hand wearing a slim gold band set with a single brilliant-cut diamond"></div>
+          </div>
+          <div class="ccard__body">
+            <span class="ccard__name">Rings</span>
+            <span class="ccard__from">From £320</span>
+          </div>
+          <span class="ccard__cta">Discover</span>
+        </a>
+
+        <a class="ccard img-zoom reveal" data-delay="2" href="collections.html">
+          <div class="img-frame">
+            <div class="img img-col-2" role="img" aria-label="A fine gold chain and pearl pendant laid across pale stone"></div>
+          </div>
+          <div class="ccard__body">
+            <span class="ccard__name">Necklaces</span>
+            <span class="ccard__from">From £480</span>
+          </div>
+          <span class="ccard__cta">Discover</span>
+        </a>
+
+        <a class="ccard img-zoom reveal" data-delay="3" href="collections.html">
+          <div class="img-frame">
+            <div class="img img-col-3" role="img" aria-label="A pair of hand-forged gold hoop earrings on a linen surface"></div>
+          </div>
+          <div class="ccard__body">
+            <span class="ccard__name">Earrings</span>
+            <span class="ccard__from">From £540</span>
+          </div>
+          <span class="ccard__cta">Discover</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BRAND STORY SPLIT -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="split">
+        <div class="split__media reveal">
+          <div class="img-frame">
+            <div class="img img-story" role="img" aria-label="Elodie Marchand at her bench, shaping a gold band with a hand file"></div>
+          </div>
+        </div>
+        <div class="split__body reveal" data-delay="1">
+          <span class="eyebrow">The house</span>
+          <h2>A bench, a window, and one commission</h2>
+          <p>Elodie Marchand trained as a goldsmith in Paris and opened Aurélia in 2014 with a single bench on Kingsland Road. The first commission came in that opening year: a client's grandmother's wedding band, worn thin at the shank, remade as a pair of bands for the client and her sister. Bespoke has been part of the house from the first week.</p>
+          <p>Nothing leaves the atelier that could not be repaired, resized or reset in fifty years. The team is still small. Every piece passes through Elodie's hands before it is boxed.</p>
+          <p class="signature">Elodie Marchand<small>Founder</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CRAFT BAND -->
+  <section class="section band-dark">
+    <div class="container">
+      <div class="sec-head sec-head--center reveal">
+        <span class="eyebrow">Our craft</span>
+        <h2 class="sec-title">What every piece carries</h2>
+        <hr class="rule rule--center" aria-hidden="true">
+      </div>
+      <div class="pillars">
+        <div class="pillar reveal" data-delay="1">
+          <span class="pillar__num">01</span>
+          <h3>Hand-finished in our London atelier</h3>
+          <p>Cut, set, filed and polished at the bench in Perseverance Works. No outsourced finishing, no production line.</p>
+        </div>
+        <div class="pillar reveal" data-delay="2">
+          <span class="pillar__num">02</span>
+          <h3>100% recycled gold and traceable stones</h3>
+          <p>Every gram of gold we use is reclaimed. Every stone arrives with a record of the mine and the cutter.</p>
+        </div>
+        <div class="pillar reveal" data-delay="3">
+          <span class="pillar__num">03</span>
+          <h3>Lifetime guarantee with complimentary care</h3>
+          <p>Resizing, re-polishing and stone checks for as long as you own the piece, at no cost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BESPOKE FEATURE -->
+  <section class="section">
+    <div class="container">
+      <div class="split split--rev">
+        <div class="split__media reveal">
+          <div class="img-frame">
+            <div class="img img-bespoke" role="img" aria-label="Wax models and a sketchbook on the bench during a bespoke commission"></div>
+          </div>
+        </div>
+        <div class="split__body reveal" data-delay="1">
+          <span class="eyebrow">Bespoke</span>
+          <h2>Made for one person, once</h2>
+          <p>A commission begins with an hour in the studio, a sketch, and the stones laid out on the bench. From there we model in wax, agree the shape in your hand, and cast.</p>
+          <p>Most commissions take eight to twelve weeks from the point you approve the design. Heirloom gold and inherited stones can be worked into the new piece.</p>
+          <a class="btn btn--ghost" href="contact.html#bespoke">Begin a commission</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TESTIMONIAL -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="narrow quote reveal">
+        <p class="stars"><span role="img" aria-label="Five out of five stars">★★★★★</span></p>
+        <figure>
+          <blockquote>I wore my grandmother's ring for thirty years. The band Elodie made to sit beside it feels like it was always meant to be there.</blockquote>
+          <figcaption>Marianne, Edinburgh</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. JOURNAL -->
+  <section class="section" id="journal">
+    <div class="container">
+      <div class="sec-head sec-head--center reveal">
+        <span class="eyebrow">Journal</span>
+        <h2 class="sec-title">From the atelier</h2>
+        <hr class="rule rule--center" aria-hidden="true">
+      </div>
+      <!--
+        Journal article pages are not part of this build. The three "Read"
+        links below are placeholders pointing at about.html; repoint each one
+        at its real article URL when the journal is built.
+      -->
+      <div class="grid-3">
+
+        <article class="jcard img-zoom reveal" data-delay="1">
+          <div class="img-frame">
+            <div class="img img-journal-1" role="img" aria-label="Goldsmith's hand tools arranged on a worn leather bench skin"></div>
+          </div>
+          <p class="jcard__meta">Craft &middot; 12 June 2026</p>
+          <h3>Why we still file by hand</h3>
+          <p>The last half millimetre of a band decides how it sits, and no machine has ever judged it as well as a thumb.</p>
+          <a class="link-under" href="about.html">Read: why we still file by hand</a>
+        </article>
+
+        <article class="jcard img-zoom reveal" data-delay="2">
+          <div class="img-frame">
+            <div class="img img-journal-2" role="img" aria-label="Loose cut stones sorted into paper parcels on a light table"></div>
+          </div>
+          <p class="jcard__meta">Materials &middot; 28 May 2026</p>
+          <h3>Reading a stone's paperwork</h3>
+          <p>Traceability is a chain of names — mine, cutter, dealer — and a stone is only as honest as its shortest link.</p>
+          <a class="link-under" href="about.html">Read: reading a stone's paperwork</a>
+        </article>
+
+        <article class="jcard img-zoom reveal" data-delay="3">
+          <div class="img-frame">
+            <div class="img img-journal-3" role="img" aria-label="A gold pendant being polished under a bench lamp"></div>
+          </div>
+          <p class="jcard__meta">Care &middot; 9 May 2026</p>
+          <h3>Keeping gold quiet</h3>
+          <p>Warm water, a soft brush and a linen cloth will do more for a piece than any polish sold in a bottle.</p>
+          <a class="link-under" href="about.html">Read: keeping gold quiet</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. NEWSLETTER -->
+  <section class="section band-dark center">
+    <div class="container">
+      <div class="narrow reveal">
+        <span class="eyebrow">The letter</span>
+        <h2 class="sec-title">New work, first</h2>
+        <hr class="rule rule--center" aria-hidden="true">
+        <p class="lead lead--center">Quiet notes from the bench: new pieces, restocks of the small runs, and the dates we open the studio.</p>
+        <form class="nl-form" data-thanks="Thank you. Your first letter arrives shortly.">
+          <label class="eyebrow" for="nlEmail">Email address</label>
+          <input id="nlEmail" name="email" type="email" required autocomplete="email">
+          <button class="btn btn--gold" type="submit">Subscribe</button>
+        </form>
+        <p class="form-note">No more than one letter a month. Unsubscribe in a click.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <span class="wordmark">Aurélia<small>London</small></span>
+        <p>Fine jewellery hand-finished in East London since 2014. Recycled gold, traceable stones, and a lifetime of care with every piece.</p>
+      </div>
+      <div class="footer">
+        <h3>Shop</h3>
+        <ul class="footer__links">
+          <li><a href="collections.html">Rings</a></li>
+          <li><a href="collections.html">Necklaces</a></li>
+          <li><a href="collections.html">Earrings</a></li>
+          <li><a href="collections.html">Bracelets</a></li>
+          <li><a href="collections.html">Gift cards</a></li>
+        </ul>
+      </div>
+      <div class="footer">
+        <h3>The House</h3>
+        <ul class="footer__links">
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="about.html">Materials &amp; sourcing</a></li>
+          <li><a href="contact.html#bespoke">Bespoke commissions</a></li>
+          <li><a href="index.html#journal">Journal</a></li>
+          <li><a href="contact.html">Visit the atelier</a></li>
+        </ul>
+      </div>
+      <div class="footer">
+        <h3>Care</h3>
+        <ul class="footer__links">
+          <li><a href="contact.html#faq">Delivery &amp; returns</a></li>
+          <li><a href="contact.html#faq">Ring sizing</a></li>
+          <li><a href="contact.html#faq">Lifetime guarantee</a></li>
+          <li><a href="contact.html#faq">Jewellery care</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Aurélia London. All rights reserved.</span>
+      <div class="footer__social">
+        <a href="https://instagram.com/aurelia.london" rel="noopener">Instagram</a>
+        <a href="https://pinterest.com" rel="noopener">Pinterest</a>
+        <a href="https://tiktok.com/@aurelialondon" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* Content revealed on scroll is hidden by default in CSS; strip .no-js first
+     so that if this script fails, .no-js survives and everything stays visible. */
+  document.documentElement.classList.remove('no-js');
+
+  /* Sticky header: solid once the announcement bar has scrolled away. */
+  var siteTop = document.getElementById('siteTop');
+  var onScroll = function () {
+    if (window.scrollY > 90) { siteTop.classList.add('is-stuck'); }
+    else { siteTop.classList.remove('is-stuck'); }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* Mobile drawer. While open, the rest of the page is made inert so keyboard
+     and screen-reader users cannot tab into content hidden behind the overlay. */
+  var menu = document.getElementById('mobileMenu');
+  var openBtn = document.getElementById('menuOpen');
+  var closeBtn = document.getElementById('menuClose');
+  var behind = [siteTop, document.getElementById('main'), document.querySelector('.site-footer')];
+  var setMenu = function (open) {
+    menu.classList.toggle('is-open', open);
+    menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('menu-open', open);
+    behind.forEach(function (el) { if (el) { el.inert = open; } });
+    if (open) { closeBtn.focus(); } else { openBtn.focus(); }
+  };
+  openBtn.addEventListener('click', function () { setMenu(true); });
+  closeBtn.addEventListener('click', function () { setMenu(false); });
+  menu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { setMenu(false); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); }
+  });
+
+  /* Scroll reveal */
+  var items = document.querySelectorAll('.reveal');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add('is-visible'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  /* Category filter (collections.html only — no-op elsewhere). */
+  var filters = document.querySelectorAll('.filter');
+  if (filters.length) {
+    var cards = document.querySelectorAll('.pcard');
+    Array.prototype.forEach.call(filters, function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-filter');
+        Array.prototype.forEach.call(filters, function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        Array.prototype.forEach.call(cards, function (card) {
+          var match = cat === 'all' || card.getAttribute('data-category') === cat;
+          card.hidden = !match;
+        });
+      });
+    });
+  }
+
+  /* Forms are client-side only.
+     TO GO LIVE: point the <form> action at Formspree (https://formspree.io/f/XXXX)
+     or add `data-netlify="true"` and delete the preventDefault below. */
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-thanks]'), function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = document.createElement('div');
+      msg.className = 'form-thanks';
+      msg.setAttribute('role', 'status');
+      msg.setAttribute('tabindex', '-1');
+      msg.innerHTML = form.getAttribute('data-thanks');
+      form.parentNode.replaceChild(msg, form);
+      msg.focus();
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
